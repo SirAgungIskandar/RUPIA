@@ -1,7 +1,5 @@
-<x-layout judul-tab="Ringkasan - Catatan" judul-atas="Halaman Ringkasan">
-    {{-- Semua yang ditulis di dalam sini akan menggantikan posisi {{ $slot }} di layout --}}
-    <section>
-        <h2>Halo, Selamat Datang</h2>
-        <p>Jumlah buku tercatat: {{ $jumlahBuku ?? 0 }}</p>
-    </section>
+<x-layout title="Dashboard Keuangan - RUPIA" header-title="Dashboard Keuangan">
+    <div class="space-y-5">
+        {{-- Letakkan bagian Banner, 3 Kartu Ringkasan, dan Akses Cepatmu di sini --}}
+    </div>
 </x-layout>

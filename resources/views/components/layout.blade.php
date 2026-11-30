@@ -1,6 +1,6 @@
 @props([
-    'judulTab' => 'Aplikasi Catatan',
-    'judulAtas' => 'Ringkasan',
+    'title' => 'RUPIA - dompet pribadi',
+    'headerTitle' => 'Dashboard Keuangan',
 ])
 
 <!DOCTYPE html>
@@ -8,25 +8,25 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>{{ $judulTab }}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>{{ $title }}</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
 <body>
-    {{-- Bagian atas yang selalu ada --}}
-    <header>
-        <span>Aplikasi Catatan</span>
-        <strong>{{ $judulAtas }}</strong>
-    </header>
+    <div class="min-h-screen flex">
 
-    {{-- Bagian tengah: isi dari halaman pemanggil akan masuk ke sini --}}
-    <main>
-        {{ $slot }}
-    </main>
+        <x-sidebar></x-sidebar>
+        <div class="flex-1 flex flex-col">
+            <x-navbar>:title="$headerTitle"</x-navbar>
+            <main class="p-4 lg:p-6 "> {{ $slot }}</main>
+        </div>
 
-    {{-- Bagian bawah yang selalu ada --}}
-    <footer>
-        <small>Catatan Sederhana</small>
-    </footer>
+    </div>
+
+
+
 </body>
 
 </html>
