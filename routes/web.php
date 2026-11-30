@@ -10,3 +10,8 @@ Route::get('/', function () {
 Route::get('/dashboard', function () {
     return view('page.dashboard-page');
 });
+
+
+Route::get('/laporan', function () {
+    return view('page.laporan-page');
+});
