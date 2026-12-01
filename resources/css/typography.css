@@ -1,0 +1,36 @@
+@layer components{
+/* judul dan konten halaman */
+  .typo-page-title{
+    @apply text-xl sm:text-2xl font-bold tracking-tight text-zinc-900;
+  }
+
+/* judul bagian section atau card */
+  .typo-section-title {
+    @apply text-base font-semibold tracking-tight text-zinc-900;
+  }
+
+/* text (label umum, nama transaksi jeung tanggalna */
+  .typo-body {
+    @apply text-sm font-normal leading-relaxed text-zinc-700;
+  }
+
+/* Keterangan pendukung (tanggal, kategori kecil, sub-teks) */
+  .typo-muted {
+    @apply text-xs font-medium text-zinc-500;
+  }
+
+  /* Label uppercase kecil (seperti FINANCIAL OVERVIEW / QUICK ACCESS) */
+  .typo-eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-wider text-zinc-500;
+  }
+
+  /* Nominal saldo utama di card besar (angka sejajar rata) */
+  .typo-amount-hero {
+    @apply text-2xl sm:text-3xl font-bold tracking-tight tabular-nums;
+  }
+
+  /* Nominal di daftar/tabel transaksi */
+  .typo-amount-item {
+    @apply text-sm font-semibold tabular-nums;
+  }
+}
