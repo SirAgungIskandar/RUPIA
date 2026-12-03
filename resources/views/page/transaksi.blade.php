@@ -320,7 +320,7 @@
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label class="block text-xs font-bold text-zinc-600 mb-1.5">Nominal (Rp)</label>
-                        <input type="text" id="inputNominal" name="amount" placeholder="Contoh: 150.000" required
+                        <input type="text" id="inputNominal" name="amount" required
                             class="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-xs font-semibold text-zinc-900 focus:border-rose-400 focus:bg-white focus:outline-none">
                     </div>
 
@@ -345,7 +345,7 @@
 
                 <div>
                     <label class="block text-xs font-bold text-zinc-600 mb-1.5">Deskripsi / Catatan</label>
-                    <input type="text" name="description" placeholder="Contoh: Makan siang / Gaji bulanan..."
+                    <input type="text" name="description"
                         class="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-xs font-semibold text-zinc-900 focus:border-rose-400 focus:bg-white focus:outline-none">
                 </div>
 
