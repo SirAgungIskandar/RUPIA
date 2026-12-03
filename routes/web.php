@@ -11,7 +11,13 @@ Route::get('/dashboard', function () {
     return view('page.dashboard-page');
 });
 
- //transaksi
+//transaksi
 Route::get('/transaksi', [TransaksiController::class, 'index'])->name('transaksi.index');
 Route::post('/transaksi', [TransaksiController::class, 'store'])->name('transaksi.store');
 Route::delete('/transaksi/{id}', [TransaksiController::class, 'destroy'])->name('transaksi.destroy');
+
+Route::get('/about', function () {
+    return view('Aboutus-page');
+});
+
+Route::redirect('/aboutus', '/about');
