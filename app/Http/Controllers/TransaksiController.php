@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Auth;
 
 class TransaksiController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request) //index
     {
         $userId = Auth::id() ?? 1;
 
@@ -84,7 +84,7 @@ class TransaksiController extends Controller
             'totalMasuk', 'totalKeluar', 'jumlahEntri'
         ));
     }
-
+        // fungsi nambahin transaksi baru
     public function store(Request $request)
     {
         $userId = Auth::id() ?? 1;
@@ -113,7 +113,7 @@ class TransaksiController extends Controller
 
         return redirect()->route('transaksi.index')->with('status', 'Transaksi baru berhasil ditambahkan!');
     }
-
+        // fungsi hapus riwayat transaksi
     public function destroy($id)
     {
         $userId = Auth::id() ?? 1;
