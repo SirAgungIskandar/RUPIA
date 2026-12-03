@@ -21,3 +21,4 @@ Route::get('/about', function () {
 });
 
 Route::redirect('/aboutus', '/about');
+Route::redirect('/aboutus', '/about');
