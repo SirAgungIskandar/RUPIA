@@ -77,17 +77,11 @@ class TransaksiController extends Controller
         $totalMasuk    = $daftarTransaksi->where('type', 'income')->sum('amount');
         $totalKeluar   = $daftarTransaksi->where('type', 'expense')->sum('amount');
         $jumlahEntri   = $daftarTransaksi->count();
-        $surplusBersih = $totalMasuk - $totalKeluar;
-        $rasioTabungan = $totalMasuk > 0 ? round(($surplusBersih / $totalMasuk) * 100, 1) : 0;
-
-        $selisihHari   = max(1, (strtotime($tglAkhir) - strtotime($tglAwal)) / 86400 + 1);
-        $rataHarian    = $totalKeluar / $selisihHari;
 
         return view('page.transaksi', compact(
             'namaUser', 'daftarKategori', 'daftarTransaksi',
             'tglAwal', 'tglAkhir', 'filterKat', 'filterJenis', 'cari',
-            'totalMasuk', 'totalKeluar', 'jumlahEntri',
-            'surplusBersih', 'rasioTabungan', 'rataHarian'
+            'totalMasuk', 'totalKeluar', 'jumlahEntri'
         ));
     }
 
