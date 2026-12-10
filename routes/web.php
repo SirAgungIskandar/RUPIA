@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\TransaksiController;
 
 Route::get('/', function () {
@@ -11,9 +12,8 @@ Route::get('/dashboard', function () {
     return view('page.dashboard-page');
 });
 
-Route::get('/laporan', function () {
-    return view('page.laporan-page');
-});
+// Laporan
+Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
 
 // Transaksi
 Route::get('/transaksi', [TransaksiController::class, 'index'])->name('transaksi.index');
