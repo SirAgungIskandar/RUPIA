@@ -1,7 +1,7 @@
 <header
-    class="mx-4 lg:mx-6 mt-4 h-14 px-4 lg:px-5 rounded-full bg-white/95 backdrop-blur-md border border-zinc-200 shadow-sm flex items-center justify-between">
+    class="mx-4 lg:mx-6 mt-4 h-14 px-4 lg:px-5 rounded-full bg-linear-to-r from-[#DCE9DE] via-[#F5EFE6] to-[#EBDAC3] border border-[#C6D5C7] shadow-[0_6px_18px_-6px_oklch(0.28_0.04_150/0.16)] flex items-center justify-between">
     <div class="min-w-0">
-        <h1 class="text-base sm:text-lg font-bold text-zinc-900 truncate">@yield('header-title', 'Dashboard Keuangan')</h1>
+        <h1 class="text-base sm:text-lg font-bold text-[#1B2A20] truncate">@yield('header-title', 'Dashboard Keuangan')</h1>
     </div>
 
     @php
@@ -10,10 +10,11 @@
     @endphp
 
     <div class="flex items-center gap-2 text-xs font-medium shrink-0">
-        <span class="flex items-center gap-2 text-xs font-medium shrink-0">
+        <span
+            class="flex items-center gap-2 text-xs font-medium shrink-0 px-3 py-1.5 rounded-full bg-white/75 text-[#223428] border border-[#C8D6C9]">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"
-                class="w-3.5 h-3.5 text-zinc-700 shrink-0">
+                class="w-3.5 h-3.5 text-[#3B6147] shrink-0">
                 <circle cx="12" cy="8" r="5" />
                 <path d="M20 21a8 8 0 0 0-16 0" />
             </svg>
@@ -22,7 +23,7 @@
 
 
         <a href="#"
-            class="px-3 py-1.5 rounded-full bg-zinc-100 text-zinc-700 border border-zinc-200 hover:bg-zinc-200/70 transition">
+            class="px-3 py-1.5 rounded-full bg-[#E8F0E8] text-[#2F5239] border border-[#BED0BF] hover:bg-[#D8E6D9] transition">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"
                 class="w-4 h-4 lucide lucide-settings">
@@ -34,7 +35,7 @@
 
 
         <a href="#"
-            class="px-3 py-1.5 rounded-full bg-rose-50 text-rose-600 border border-rose-200 hover:bg-rose-100 transition">
+            class="px-3 py-1.5 rounded-full bg-[#F9EAE6] text-[#964235] border border-[#E5C1B8] hover:bg-[#F2D8D1] transition">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                 stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"
                 class="w-4 h-4 lucide lucide-log-out">
