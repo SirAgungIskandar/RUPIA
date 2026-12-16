@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -16,10 +15,10 @@ Route::get('/login', [LoginController::class, 'index'])
 Route::post('/login', [LoginController::class, 'login'])
     ->name('login.process');
 
-// Dashboard
+// Dashboard (hanya bisa diakses setelah login)
 Route::get('/dashboard', function () {
     return view('page.dashboard-page');
-});
+})->middleware('auth');
 
 // Logout
 Route::post('/logout', [LoginController::class, 'logout'])
