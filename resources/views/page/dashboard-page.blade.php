@@ -180,7 +180,7 @@
 
                 <div class="flex flex-col gap-3.5 mt-4">
                     {{-- Aksi 1: Catat Transaksi --}}
-                    <a href="#"
+                    <a href="{{ route('transaksi.index', ['tambah' => 1]) }}"
                         class="group bg-white border border-[#E4E1DA] rounded-xl p-4 flex items-center justify-between shadow-[0_2px_0_0_#E4E1DA,0_4px_10px_-6px_oklch(0.15_0_0/0.06)] hover:border-[#6D9173] hover:bg-linear-to-r hover:from-[#F2F7F2] hover:to-[#FBF7F0] hover:-translate-y-0.5 hover:shadow-[0_4px_0_0_#A8BFA9,0_8px_16px_-6px_oklch(0.49_0.06_148/0.14)] active:translate-y-0.5 active:shadow-[0_1px_0_0_#E4E1DA] transition-all duration-150">
                         <div class="flex items-center gap-3.5">
                             <span

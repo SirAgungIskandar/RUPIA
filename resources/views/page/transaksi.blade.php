@@ -9,8 +9,8 @@
         <div id="alertStatus"
             class="flex items-center justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-800">
             <div class="flex items-center gap-2">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-emerald-600 shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4 text-emerald-600 shrink-0">
                     <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
                     <polyline points="22 4 12 14.01 9 11.01" />
                 </svg>
@@ -103,7 +103,7 @@
 
             <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
                 <a href="{{ route('transaksi.index', ['tgl_awal' => date('Y-m-d'), 'tgl_akhir' => date('Y-m-d')]) }}"
-                    class="rounded-full px-3 py-1.5 border transition {{ ($tglAwal === date('Y-m-d') && $tglAkhir === date('Y-m-d')) ? 'bg-zinc-950 text-rose-400 border-zinc-950' : 'bg-zinc-50 text-zinc-600 border-zinc-200 hover:bg-zinc-100' }}">
+                    class="rounded-full px-3 py-1.5 border transition {{ $tglAwal === date('Y-m-d') && $tglAkhir === date('Y-m-d') ? 'bg-zinc-950 text-rose-400 border-zinc-950' : 'bg-zinc-50 text-zinc-600 border-zinc-200 hover:bg-zinc-100' }}">
                     Hari Ini
                 </a>
                 <a href="{{ route('transaksi.index', ['tgl_awal' => date('Y-m-d', strtotime('-6 days')), 'tgl_akhir' => date('Y-m-d')]) }}"
@@ -137,7 +137,8 @@
                         class="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-3.5 py-2 text-xs font-medium text-zinc-800 focus:border-rose-400 focus:bg-white focus:outline-none">
                         <option value="">Semua Kategori</option>
                         @foreach ($daftarKategori as $kat)
-                            <option value="{{ $kat->id }}" {{ (string) $filterKat === (string) $kat->id ? 'selected' : '' }}>
+                            <option value="{{ $kat->id }}"
+                                {{ (string) $filterKat === (string) $kat->id ? 'selected' : '' }}>
                                 {{ ucfirst($kat->name) }}
                             </option>
                         @endforeach
@@ -156,7 +157,8 @@
 
                 <div>
                     <label class="block text-xs font-bold text-zinc-500 mb-1.5">Pencarian</label>
-                    <input type="text" name="cari" value="{{ $cari }}" placeholder="Cari nama / catatan..."
+                    <input type="text" name="cari" value="{{ $cari }}"
+                        placeholder="Cari nama / catatan..."
                         class="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-3.5 py-2 text-xs font-medium text-zinc-800 focus:border-rose-400 focus:bg-white focus:outline-none">
                 </div>
             </div>
@@ -194,7 +196,8 @@
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
                 <thead>
-                    <tr class="border-b border-zinc-200 bg-zinc-50/40 text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                    <tr
+                        class="border-b border-zinc-200 bg-zinc-50/40 text-[11px] font-bold uppercase tracking-wider text-zinc-400">
                         <th class="px-6 py-3.5">Tanggal</th>
                         <th class="px-6 py-3.5">Deskripsi / Catatan</th>
                         <th class="px-6 py-3.5">Kategori</th>
@@ -301,14 +304,16 @@
                     <label class="block text-xs font-bold text-zinc-600 mb-2">Jenis Transaksi</label>
                     <div class="grid grid-cols-2 gap-2">
                         <label class="cursor-pointer">
-                            <input type="radio" name="type" id="jenisMasuk" value="income" class="peer sr-only" required>
+                            <input type="radio" name="type" id="jenisMasuk" value="income" class="peer sr-only"
+                                required>
                             <div
                                 class="rounded-2xl border border-zinc-200 py-2.5 text-center text-xs font-bold text-zinc-600 peer-checked:border-emerald-500 peer-checked:bg-emerald-50 peer-checked:text-emerald-700 transition">
                                 ↓ Pemasukan
                             </div>
                         </label>
                         <label class="cursor-pointer">
-                            <input type="radio" name="type" id="jenisKeluar" value="expense" class="peer sr-only" checked required>
+                            <input type="radio" name="type" id="jenisKeluar" value="expense" class="peer sr-only"
+                                checked required>
                             <div
                                 class="rounded-2xl border border-zinc-200 py-2.5 text-center text-xs font-bold text-zinc-600 peer-checked:border-rose-500 peer-checked:bg-rose-50 peer-checked:text-rose-700 transition">
                                 ↑ Pengeluaran
@@ -377,6 +382,13 @@
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('tambah') === '1') {
+                bukaModalTransaksi();
+            }
+        });
     </script>
     <script src="{{ asset('js/transaksi.js') }}"></script>
 @endsection
