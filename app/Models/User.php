@@ -9,8 +9,13 @@ class User extends Authenticatable
 {
     use Notifiable;
 
+    protected $table = 'users';
+
+    public $timestamps = false;
+
     protected $fillable = [
-        'name',
+        'nama_lengkap',
+        'foto',
         'email',
         'password',
     ];
