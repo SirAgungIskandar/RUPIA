@@ -15,4 +15,3 @@ Route::get('/about', function () {
 });
 
 Route::redirect('/aboutus', '/about');
-
