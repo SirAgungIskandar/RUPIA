@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\dashboardController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LoginController;
 
@@ -16,9 +17,7 @@ Route::post('/login', [LoginController::class, 'login'])
     ->name('login.process');
 
 // Dashboard (hanya bisa diakses setelah login)
-Route::get('/dashboard', function () {
-    return view('page.dashboard-page');
-})->middleware('auth');
+Route::get('/dashboard', [dashboardController::class, 'index']); #->middleware('auth');
 
 // Logout
 Route::post('/logout', [LoginController::class, 'logout'])
