@@ -77,11 +77,12 @@ class TransaksiController extends Controller
         $totalMasuk    = $daftarTransaksi->where('type', 'income')->sum('amount');
         $totalKeluar   = $daftarTransaksi->where('type', 'expense')->sum('amount');
         $jumlahEntri   = $daftarTransaksi->count();
+        $sisaKas       = $totalMasuk -  $totalKeluar;
 
         return view('page.transaksi', compact(
             'namaUser', 'daftarKategori', 'daftarTransaksi',
             'tglAwal', 'tglAkhir', 'filterKat', 'filterJenis', 'cari',
-            'totalMasuk', 'totalKeluar', 'jumlahEntri'
+            'totalMasuk', 'totalKeluar', 'jumlahEntri', 'sisaKas'
         ));
     }
         // fungsi nambahin transaksi baru

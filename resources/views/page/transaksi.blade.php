@@ -61,7 +61,8 @@
     </section>
 
     {{-- ringkassan statistik --}}
-    <section class="grid gap-4 sm:grid-cols-2">
+    <section class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {{-- pemasukan --}}
         <article class="rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm">
             <div class="flex items-center justify-between">
                 <p class="text-xs font-bold uppercase tracking-wider text-zinc-400">Pemasukan</p>
@@ -77,6 +78,7 @@
             <p class="mt-1.5 text-xs text-zinc-500">Total arus kas masuk periode ini</p>
         </article>
 
+        {{-- pengeluaran --}}
         <article class="rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm">
             <div class="flex items-center justify-between">
                 <p class="text-xs font-bold uppercase tracking-wider text-zinc-400">Pengeluaran</p>
@@ -90,6 +92,26 @@
             </div>
             <p class="mt-3 text-2xl font-extrabold text-rose-600">Rp {{ number_format($totalKeluar, 0, ',', '.') }}</p>
             <p class="mt-1.5 text-xs text-zinc-500">Total belanja & beban periode ini</p>
+        </article>
+
+        {{-- sisa --}}
+        <article class="rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm sm:col span-2 lg:col-span 1">
+            <div class="flex items-center justify-between">
+                <p class="text-xs font-bold uppercase tracking-wider text-zinc-400">Sisa Kas</p>
+                <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-zinc-950 test-rose-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4>
+                        <path d="M17 14h.01" />
+                        <path d="M7 7h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14" />
+                    </svg>
+                </span>
+            </div>
+            <p class="mt-3 text-2xl font-extrabold {{ $sisaKas >= 0 ? 'text-zinc-900' : 'text-rose-600' }}">
+            {{ ($sisaKas >= 0 ? 'Rp ' : '-Rp ') . number_format(abs($sisaKas), 0, ',', '.') }}
+            </p>
+            <p class="mt-1.5 text-xs text-zinc-500">
+                {{ $sisaKas >= 0 ? 'Sisa dana setelah dikurangi pengeluaran' : 'Pengeluaran melebihi pemasukan (defisit)' }}
+            </p>
         </article>
     </section>
 
