@@ -29,9 +29,6 @@ Route::get('/about', function () {
     return view('Aboutus-page');
 });
 
-<<<<<<< HEAD
 Route::redirect('/aboutus', '/about');
-=======
 // Redirect About Us
 Route::redirect('/aboutus', '/about');
->>>>>>> origin/fiturlogin
