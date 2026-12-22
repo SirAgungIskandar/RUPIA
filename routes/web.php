@@ -15,7 +15,10 @@ Route::post('/login', [LoginController::class, 'login'])
     ->name('login.process');
 
 // Dashboard (hanya bisa diakses setelah login)
-Route::get('/dashboard', [dashboardController::class, 'index']); #->middleware('auth');
+Route::get('/dashboard', [dashboardController::class, 'index'])->name('dashboard'); #->middleware('auth');
+Route::post('/dashboard/tabungan', [dashboardController::class, 'storeTabungan'])->name('dashboard.tabungan.store');
+Route::patch('/dashboard/tabungan/{id}/setor', [dashboardController::class, 'setorTabungan'])->name('dashboard.tabungan.setor');
+Route::delete('/dashboard/tabungan/{id}', [dashboardController::class, 'destroyTabungan'])->name('dashboard.tabungan.destroy');
 
 // Logout
 Route::post('/logout', [LoginController::class, 'logout'])

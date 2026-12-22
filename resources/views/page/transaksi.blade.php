@@ -22,21 +22,21 @@
     @endif
 
     {{-- banner --}}
-    <section class="overflow-hidden rounded-3xl bg-zinc-950 text-white">
+    <section class="overflow-hidden rounded-3xl bg-linear-to-r from-[#18221C] via-[#1C2821] to-[#24201A] border border-[#8FA893]/20 text-white">
         <div class="flex flex-col gap-6 px-6 py-8 sm:px-8 lg:flex-row lg:items-end lg:justify-between">
             <div>
-                <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-rose-400">Modul Transaksi Terpadu</p>
+                <p class="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#A7C4AB]">Modul Transaksi Terpadu</p>
                 <h2 class="max-w-2xl text-2xl font-extrabold leading-tight sm:text-3xl">
                     Manajemen Arus Kas & Riwayat Transaksi
                 </h2>
-                <p class="mt-3 max-w-2xl text-sm leading-6 text-zinc-300">
+                <p class="mt-3 max-w-2xl text-sm leading-6 text-[#D4DDD6]">
                     Pantau aliran modal masuk dan keluar secara granular dengan presisi tinggi.
                 </p>
             </div>
 
             <div class="flex flex-wrap items-center gap-3 shrink-0">
                 <a href="{{ route('transaksi.index', array_merge(request()->query(), ['export' => 'csv'])) }}"
-                    class="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-zinc-200 hover:bg-white/10 transition">
+                    class="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/5 px-4 py-2.5 text-xs font-semibold text-[#E6ECE7] hover:bg-white/10 transition">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -47,7 +47,7 @@
                 </a>
 
                 <button type="button" onclick="bukaModalTransaksi()"
-                    class="inline-flex items-center gap-2 rounded-2xl bg-rose-500 px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-rose-500/20 hover:bg-rose-600 transition cursor-pointer">
+                    class="inline-flex items-center gap-2 rounded-2xl bg-[#4E7254] px-4 py-2.5 text-xs font-bold text-white shadow-lg shadow-[#18221C]/40 hover:bg-[#3D5C46] transition cursor-pointer">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
                         <circle cx="12" cy="12" r="10" />
@@ -97,13 +97,13 @@
     <section class="rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
             <div class="flex items-center gap-2">
-                <span class="text-xs font-bold uppercase tracking-[0.15em] text-rose-500">Filter</span>
-                <span class="rounded-full bg-zinc-950 px-2.5 py-0.5 text-[10px] font-bold text-rose-400">PERIODE</span>
+                <span class="text-xs font-bold uppercase tracking-[0.15em] text-[#4E7254]">Filter</span>
+                <span class="rounded-full bg-[#2F5239] px-2.5 py-0.5 text-[10px] font-bold text-white">PERIODE</span>
             </div>
 
             <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
                 <a href="{{ route('transaksi.index', ['tgl_awal' => date('Y-m-d'), 'tgl_akhir' => date('Y-m-d')]) }}"
-                    class="rounded-full px-3 py-1.5 border transition {{ $tglAwal === date('Y-m-d') && $tglAkhir === date('Y-m-d') ? 'bg-zinc-950 text-rose-400 border-zinc-950' : 'bg-zinc-50 text-zinc-600 border-zinc-200 hover:bg-zinc-100' }}">
+                    class="rounded-full px-3 py-1.5 border transition {{ $tglAwal === date('Y-m-d') && $tglAkhir === date('Y-m-d') ? 'bg-[#2F5239] text-white border-[#2F5239]' : 'bg-zinc-50 text-zinc-600 border-zinc-200 hover:bg-zinc-100' }}">
                     Hari Ini
                 </a>
                 <a href="{{ route('transaksi.index', ['tgl_awal' => date('Y-m-d', strtotime('-6 days')), 'tgl_akhir' => date('Y-m-d')]) }}"
@@ -111,7 +111,7 @@
                     7 Hari Terakhir
                 </a>
                 <a href="{{ route('transaksi.index', ['tgl_awal' => date('Y-m-01'), 'tgl_akhir' => date('Y-m-t')]) }}"
-                    class="rounded-full px-3 py-1.5 border transition {{ $tglAwal === date('Y-m-01') ? 'bg-zinc-950 text-rose-400 border-zinc-950' : 'bg-zinc-50 text-zinc-600 border-zinc-200 hover:bg-zinc-100' }}">
+                    class="rounded-full px-3 py-1.5 border transition {{ $tglAwal === date('Y-m-01') ? 'bg-[#2F5239] text-white border-[#2F5239]' : 'bg-zinc-50 text-zinc-600 border-zinc-200 hover:bg-zinc-100' }}">
                     Bulan Ini
                 </a>
             </div>
@@ -122,19 +122,19 @@
                 <div>
                     <label class="block text-xs font-bold text-zinc-500 mb-1.5">Dari Tanggal</label>
                     <input type="date" name="tgl_awal" value="{{ $tglAwal }}"
-                        class="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-3.5 py-2 text-xs font-medium text-zinc-800 focus:border-rose-400 focus:bg-white focus:outline-none">
+                        class="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-3.5 py-2 text-xs font-medium text-zinc-800 focus:border-[#4E7254] focus:bg-white focus:outline-none">
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-zinc-500 mb-1.5">Sampai Tanggal</label>
                     <input type="date" name="tgl_akhir" value="{{ $tglAkhir }}"
-                        class="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-3.5 py-2 text-xs font-medium text-zinc-800 focus:border-rose-400 focus:bg-white focus:outline-none">
+                        class="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-3.5 py-2 text-xs font-medium text-zinc-800 focus:border-[#4E7254] focus:bg-white focus:outline-none">
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-zinc-500 mb-1.5">Kategori</label>
                     <select name="category_id"
-                        class="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-3.5 py-2 text-xs font-medium text-zinc-800 focus:border-rose-400 focus:bg-white focus:outline-none">
+                        class="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-3.5 py-2 text-xs font-medium text-zinc-800 focus:border-[#4E7254] focus:bg-white focus:outline-none">
                         <option value="">Semua Kategori</option>
                         @foreach ($daftarKategori as $kat)
                             <option value="{{ $kat->id }}"
@@ -148,7 +148,7 @@
                 <div>
                     <label class="block text-xs font-bold text-zinc-500 mb-1.5">Jenis Transaksi</label>
                     <select name="type"
-                        class="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-3.5 py-2 text-xs font-medium text-zinc-800 focus:border-rose-400 focus:bg-white focus:outline-none">
+                        class="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-3.5 py-2 text-xs font-medium text-zinc-800 focus:border-[#4E7254] focus:bg-white focus:outline-none">
                         <option value="">Semua Jenis</option>
                         <option value="income" {{ $filterJenis === 'income' ? 'selected' : '' }}>Pemasukan</option>
                         <option value="expense" {{ $filterJenis === 'expense' ? 'selected' : '' }}>Pengeluaran</option>
@@ -159,7 +159,7 @@
                     <label class="block text-xs font-bold text-zinc-500 mb-1.5">Pencarian</label>
                     <input type="text" name="cari" value="{{ $cari }}"
                         placeholder="Cari nama / catatan..."
-                        class="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-3.5 py-2 text-xs font-medium text-zinc-800 focus:border-rose-400 focus:bg-white focus:outline-none">
+                        class="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-3.5 py-2 text-xs font-medium text-zinc-800 focus:border-[#4E7254] focus:bg-white focus:outline-none">
                 </div>
             </div>
 
@@ -171,7 +171,7 @@
                         Reset Filter
                     </a>
                     <button type="submit"
-                        class="rounded-2xl bg-zinc-950 px-4 py-2 text-xs font-bold text-white hover:bg-zinc-800 transition cursor-pointer">
+                        class="rounded-2xl bg-[#2F5239] px-4 py-2 text-xs font-bold text-white hover:bg-[#24422C] transition cursor-pointer">
                         Terapkan Filter
                     </button>
                 </div>
@@ -288,7 +288,7 @@
         <div class="w-full max-w-md rounded-3xl border border-zinc-200 bg-white p-6 shadow-2xl">
             <div class="flex items-center justify-between border-b border-zinc-100 pb-4">
                 <div>
-                    <p class="text-[11px] font-bold uppercase tracking-widest text-rose-500">Entri Baru</p>
+                    <p class="text-[11px] font-bold uppercase tracking-widest text-[#4E7254]">Entri Baru</p>
                     <h3 class="text-lg font-extrabold text-zinc-900">Catat Transaksi</h3>
                 </div>
                 <button type="button" onclick="tutupModalTransaksi()"
@@ -326,20 +326,20 @@
                     <div>
                         <label class="block text-xs font-bold text-zinc-600 mb-1.5">Nominal (Rp)</label>
                         <input type="text" id="inputNominal" name="amount" required
-                            class="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-xs font-semibold text-zinc-900 focus:border-rose-400 focus:bg-white focus:outline-none">
+                            class="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-xs font-semibold text-zinc-900 focus:border-[#4E7254] focus:bg-white focus:outline-none">
                     </div>
 
                     <div>
                         <label class="block text-xs font-bold text-zinc-600 mb-1.5">Tanggal</label>
                         <input type="date" name="transaction_date" value="{{ date('Y-m-d') }}" required
-                            class="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-xs font-semibold text-zinc-900 focus:border-rose-400 focus:bg-white focus:outline-none">
+                            class="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-xs font-semibold text-zinc-900 focus:border-[#4E7254] focus:bg-white focus:outline-none">
                     </div>
                 </div>
 
                 <div>
                     <label class="block text-xs font-bold text-zinc-600 mb-1.5">Kategori</label>
                     <select id="modalCategorySelect" name="category_id" required
-                        class="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-xs font-semibold text-zinc-900 focus:border-rose-400 focus:bg-white focus:outline-none">
+                        class="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-xs font-semibold text-zinc-900 focus:border-[#4E7254] focus:bg-white focus:outline-none">
                         @foreach ($daftarKategori as $kat)
                             <option value="{{ $kat->id }}" data-type="{{ $kat->type }}">
                                 {{ ucfirst($kat->name) }}
@@ -351,7 +351,7 @@
                 <div>
                     <label class="block text-xs font-bold text-zinc-600 mb-1.5">Deskripsi / Catatan</label>
                     <input type="text" name="description"
-                        class="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-xs font-semibold text-zinc-900 focus:border-rose-400 focus:bg-white focus:outline-none">
+                        class="w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-3.5 py-2.5 text-xs font-semibold text-zinc-900 focus:border-[#4E7254] focus:bg-white focus:outline-none">
                 </div>
 
                 <div class="flex items-center justify-end gap-2 pt-3 border-t border-zinc-100">
@@ -360,7 +360,7 @@
                         Batal
                     </button>
                     <button type="submit"
-                        class="rounded-2xl bg-zinc-950 px-5 py-2.5 text-xs font-bold text-rose-400 hover:bg-zinc-800 transition cursor-pointer">
+                        class="rounded-2xl bg-[#2F5239] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#24422C] transition cursor-pointer">
                         Simpan Transaksi
                     </button>
                 </div>
