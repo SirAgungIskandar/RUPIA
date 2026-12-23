@@ -4,130 +4,144 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Masuk - RUPIA</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-        rel="stylesheet">
-
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="min-h-screen bg-slate-100 text-zinc-900 antialiased flex p-4 lg:p-6">
+<body class="min-h-screen bg-[#FAF9F6] text-zinc-900 antialiased">
 
-    <div class="w-full max-w-6xl mx-auto flex flex-col lg:flex-row gap-6 my-auto">
+    <div class="min-h-screen flex flex-col lg:flex-row">
 
-        <div
-            class="lg:w-1/2 rounded-3xl bg-black/95 backdrop-blur-md border border-white/10 shadow-xl shadow-black/20 text-zinc-200 p-8 sm:p-12 flex flex-col justify-between min-h-[320px] lg:min-h-[600px]">
+        <!-- PANEL BRANDING -->
+        <aside class="hidden lg:flex flex-col justify-between w-1/2 min-h-screen p-12
+            bg-linear-to-b from-[#18221C] via-[#1F2E25] to-[#2B251C]
+            text-[#E8EFE9] border-r border-[#C8B28E]/15 relative overflow-hidden">
 
-            <div class="my-10 lg:my-0 flex flex-col items-start">
-                <div class="flex flex-wrap items-center gap-2 mb-4">
-                </div>
+            <div class="absolute -bottom-24 -left-16 w-80 h-80 rounded-full
+                bg-[#C8B28E]/14 blur-3xl"></div>
 
-                <h1 class="text-6xl sm:text-7xl xl:text-8xl font-extrabold tracking-tight select-none leading-none">
-                    <span class="text-green-700">R</span><span class="text-green-600">U</span><span
-                        class="text-green-500">P</span><span class="text-yellow-400">I</span><span
-                        class="text-yellow-300">A</span>
-                </h1>
+            <div class="relative z-10 flex items-center gap-2.5">
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl
+                    bg-[#6D9173]/25 text-[#B5D0B9] border border-white/10">
+                    <span class="text-lg">Rp</span>
+                </span>
+                <span class="text-2xl font-extrabold tracking-tight text-white">
+                    RUPIA
+                </span>
+            </div>
 
-                <p class="mt-5 max-w-sm text-sm text-zinc-400 leading-relaxed">
-                    Catat pemasukan, pantau pengeluaran, dan jaga anggaran pribadi Anda tetap rapi dalam satu tempat.
+            <div class="max-w-md space-y-3 relative z-10">
+                <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-[#DFC9A6]">
+                    Personal Finance Ledger
+                </p>
+
+                <h2 class="text-3xl xl:text-4xl font-bold leading-tight tracking-tight text-white">
+                    Catat pemasukan dan pengeluaran tanpa ribet.
+                </h2>
+
+                <p class="text-sm text-[#B8C5BB] leading-relaxed">
+                    Pantau arus kas harian dan sisa saldo dalam satu tampilan
+                    yang tenang dan terarah.
                 </p>
             </div>
 
-            <div class="flex items-center justify-between pt-4 border-t border-white/10 text-xs text-zinc-500">
-                <div class="inline-flex items-center gap-3">
-                    <span class="font-semibold text-purple-300">Rp</span>
-                    <span class="text-zinc-700">|</span>
-                    <span class="text-orange-400">↔</span>
-                    <span class="text-zinc-700">|</span>
-                    <span class="text-amber-400">▤</span>
-                </div>
-                <span>&copy; {{ date('Y') }} RUPIA</span>
+            <div class="text-xs text-[#9AA89E] relative z-10">
+                &copy; {{ date('Y') }} RUPIA
             </div>
-        </div>
+        </aside>
 
-        <div
-            class="lg:w-1/2 rounded-3xl bg-white/95 backdrop-blur-md border border-zinc-200 shadow-sm p-8 sm:p-12 flex flex-col justify-center">
+        <!-- PANEL FORM LOGIN -->
+        <main class="flex-1 min-w-0 flex items-center justify-center p-6 sm:p-10
+            bg-linear-to-br from-[#FAF9F6] via-[#F7F5F0] to-[#F2ECE1]">
 
-            <div class="w-full max-w-md mx-auto">
+            <div class="w-full max-w-md bg-white/95 border border-[#DCE3DA]
+                rounded-2xl p-6 sm:p-8
+                shadow-[0_12px_28px_-8px_oklch(0.24_0.02_165/0.14)]">
 
-                {{-- Header Form --}}
-                <div class="mb-8">
-                    <h2 class="text-2xl font-bold text-zinc-900 tracking-tight">
-                        Selamat Datang Kembali
-                    </h2>
-                    <p class="mt-1.5 text-sm text-zinc-500">
-                        Masuk ke akun Anda untuk mengelola keuangan hari ini.
+                <div class="mb-6">
+                    <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#4E7254]">
+                        Selamat Datang
+                    </p>
+
+                    <h1 class="text-2xl font-bold text-zinc-900 mt-1">
+                        Masuk ke Akun
+                    </h1>
+
+                    <p class="text-sm text-zinc-500 mt-1">
+                        Masuk ke akun RUPIA untuk mengelola keuangan Anda.
                     </p>
                 </div>
 
+                <!-- Pesan Error -->
                 @if ($errors->any())
-                    <div class="mb-6 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-xs text-rose-600 space-y-1">
+                    <div class="mb-5 rounded-xl bg-rose-50 border border-rose-200
+                        px-4 py-3 text-xs text-rose-600 space-y-1">
                         @foreach ($errors->all() as $error)
                             <p>{{ $error }}</p>
                         @endforeach
                     </div>
                 @endif
 
+                <!-- Pesan Berhasil -->
                 @if (session('success'))
-                    <div class="mb-6 p-4 rounded-2xl bg-green-50 border border-green-200 text-xs text-green-600">
+                    <div class="mb-5 rounded-xl bg-[#E9F2EB] border border-[#B9D4BE]
+                        px-4 py-3 text-xs text-[#2B4E34]">
                         {{ session('success') }}
                     </div>
                 @endif
 
-                <form action="{{ route('login.process') }}" method="POST" class="space-y-5">
+                <!-- FORM LOGIN -->
+                <form action="{{ route('login.process') }}" method="POST" class="space-y-4">
                     @csrf
 
                     <div>
-                        <label for="email" class="block text-xs font-semibold text-zinc-700 mb-2">
-                            Alamat Email
+                        <label for="email" class="block text-xs font-semibold
+                            text-zinc-700 mb-1.5">
+                            Email
                         </label>
+
                         <input
-                            type="email"
                             id="email"
+                            type="email"
                             name="email"
                             value="{{ old('email') }}"
+                            placeholder="nama@email.com"
                             required
                             autofocus
-                            placeholder="nama@email.com"
-                            class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-zinc-200 text-sm text-zinc-900 placeholder-zinc-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-900/10 focus:border-zinc-900 transition">
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white
+                                border border-[#DCD8CF] text-sm
+                                focus:outline-none focus:border-[#4E7254]
+                                focus:ring-2 focus:ring-[#4E7254]/15 transition">
                     </div>
 
                     <div>
-                        <div class="flex items-center justify-between mb-2">
-                            <label for="password" class="block text-xs font-semibold text-zinc-700">
-                                Kata Sandi
-                            </label>
-
-                            @if (Route::has('password.request'))
-                                <a href="{{ route('password.request') }}"
-                                    class="text-xs font-medium text-rose-600 hover:text-rose-500 transition">
-                                    Lupa sandi?
-                                </a>
-                            @endif
-                        </div>
+                        <label for="password" class="block text-xs font-semibold
+                            text-zinc-700 mb-1.5">
+                            Password
+                        </label>
 
                         <input
-                            type="password"
                             id="password"
+                            type="password"
                             name="password"
+                            placeholder="Masukkan password"
                             required
-                            placeholder="••••••••"
-                            class="w-full px-4 py-3 rounded-2xl bg-slate-50 border border-zinc-200 text-sm text-zinc-900 placeholder-zinc-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-900/10 focus:border-zinc-900 transition">
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-white
+                                border border-[#DCD8CF] text-sm
+                                focus:outline-none focus:border-[#4E7254]
+                                focus:ring-2 focus:ring-[#4E7254]/15 transition">
                     </div>
 
-                    <div class="flex items-center justify-between">
-                        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                    <div class="flex items-center">
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
                             <input
                                 type="checkbox"
                                 name="remember"
                                 value="1"
-                                class="w-4 h-4 rounded border-zinc-300 text-zinc-900 focus:ring-zinc-900/20">
+                                class="w-4 h-4 rounded border-zinc-300
+                                    text-[#3E6146] focus:ring-[#4E7254]/20">
 
-                            <span class="text-xs font-medium text-zinc-600">
+                            <span class="text-xs text-zinc-600">
                                 Ingat saya di perangkat ini
                             </span>
                         </label>
@@ -135,25 +149,30 @@
 
                     <button
                         type="submit"
-                        class="w-full py-3 px-4 rounded-full bg-zinc-900 text-white text-sm font-semibold hover:bg-zinc-800 active:scale-[0.99] transition shadow-sm cursor-pointer">
-                        Masuk ke Dashboard
+                        class="w-full py-2.5 px-4 rounded-xl
+                            bg-linear-to-r from-[#3B5E43] via-[#4E7557] to-[#6B8E71]
+                            text-white text-sm font-semibold
+                            hover:brightness-105 active:translate-y-0.5
+                            transition-all duration-150 cursor-pointer">
+                        Masuk
                     </button>
                 </form>
 
-                <div class="mt-8 pt-6 border-t border-zinc-100 text-center">
+                <div class="mt-5 pt-5 border-t border-[#E8E5DE] text-center">
                     <p class="text-xs text-zinc-500">
-                        Belum punya akun RUPIA?
-                        <a href="{{ url('/register') }}"
-                            class="font-semibold text-rose-600 hover:text-rose-500 transition">
-                            Daftar sekarang
+                        Belum punya akun?
+
+                        <a href="{{ route('register') }}"
+                            class="font-semibold text-[#3E6146] hover:underline">
+                            Buat Akun
                         </a>
                     </p>
                 </div>
 
             </div>
-        </div>
+        </main>
 
     </div>
 
 </body>
-</html> 
+</html>
