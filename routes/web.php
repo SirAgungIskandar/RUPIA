@@ -38,7 +38,6 @@ Route::post('/logout', [LoginController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
-// Halaman yang hanya bisa diakses setelah login
 Route::middleware('auth')->group(function () {
 
     // Dashboard

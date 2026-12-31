@@ -34,15 +34,29 @@
         </a>
 
 
-        <a href="#"
-            class="px-3 py-1.5 rounded-full bg-[#F9EAE6] text-[#964235] border border-[#E5C1B8] hover:bg-[#F2D8D1] transition">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"
-                class="w-4 h-4 lucide lucide-log-out">
-                <path d="m16 17 5-5-5-5" />
-                <path d="M21 12H9" />
-                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-            </svg>
-        </a>
+        <form action="{{ route('logout') }}" method="POST">
+            @csrf
+
+            <button type="submit"
+                class="px-3 py-1.5 rounded-full bg-[#F9EAE6]
+                text-[#964235] border border-[#E5C1B8]
+                hover:bg-[#F2D8D1] transition cursor-pointer"
+                title="Logout">
+
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.25"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="w-4 h-4">
+
+                    <path d="m16 17 5-5-5-5" />
+                    <path d="M21 12H9" />
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                </svg>
+            </button>
+        </form>
     </div>
 </header>
